@@ -1,0 +1,368 @@
+\<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Pushpanjali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'typewriter': 'typewriter 2s steps(20) forwards',
+                        'marquee': 'marquee 25s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'mesh': 'mesh 20s ease infinite',
+                    },
+                    keyframes: {
+                        typewriter: { to: { left: '100%' } },
+                        marquee: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        mesh: { 
+                            '0%, 100%': { 'background-position': '0% 50%' },
+                            '50%': { 'background-position': '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* --- 3D TILT ENGINE CSS --- */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: transform 0.1s ease;
+        }
+        
+        .tilt-content {
+            transform: translateZ(30px);
+            transform-style: preserve-3d;
+        }
+
+        .tilt-glare {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(125deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 40%);
+            transform: translateZ(1px);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        /* --- BACKGROUNDS & BASICS --- */
+        .abyss-mesh-bg {
+            background: radial-gradient(at 40% 20%, hsla(250,100%,20%,1) 0px, transparent 50%),
+                        radial-gradient(at 80% 0%, hsla(189,100%,20%,1) 0px, transparent 50%),
+                        radial-gradient(at 0% 50%, hsla(355,100%,20%,1) 0px, transparent 50%),
+                        radial-gradient(at 80% 50%, hsla(240,100%,20%,1) 0px, transparent 50%),
+                        radial-gradient(at 0% 100%, hsla(260,100%,20%,1) 0px, transparent 50%),
+                        radial-gradient(at 0% 0%, hsla(343,100%,20%,1) 0px, transparent 50%);
+            background-color: #050505;
+            background-size: 200% 200%;
+            animation: mesh 20s ease infinite;
+        }
+
+        .pastel-mesh-bg {
+            background: radial-gradient(at 40% 20%, hsla(28,100%,86%,1) 0px, transparent 50%),
+                        radial-gradient(at 80% 0%, hsla(189,100%,86%,1) 0px, transparent 50%),
+                        radial-gradient(at 0% 50%, hsla(355,100%,86%,1) 0px, transparent 50%),
+                        radial-gradient(at 80% 50%, hsla(240,100%,86%,1) 0px, transparent 50%),
+                        radial-gradient(at 0% 100%, hsla(260,100%,86%,1) 0px, transparent 50%),
+                        radial-gradient(at 0% 0%, hsla(343,100%,86%,1) 0px, transparent 50%);
+            background-color: #fff1f2;
+            background-size: 200% 200%;
+            animation: mesh 20s ease infinite;
+        }
+
+        /* Card Hover Shadows */
+        .theme-abyss .tilt-card:hover {
+            box-shadow: 0 20px 50px rgba(99, 102, 241, 0.5);
+            border-color: rgba(99, 102, 241, 0.8);
+        }
+        .theme-pastel .tilt-card:hover {
+            box-shadow: 0 20px 50px rgba(244, 114, 182, 0.4);
+            border-color: rgba(244, 114, 182, 0.6);
+        }
+
+        /* Custom Cursor Trail */
+        .cursor-trail { position: fixed; width: 20px; height: 20px; border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: difference; transition: transform 0.1s; }
+        
+        /* Glassmorphism Inputs */
+        .glass-input { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        .glass-input:focus { background: rgba(255, 255, 255, 0.1); border-color: rgba(99, 102, 241, 0.5); box-shadow: 0 0 15px rgba(99, 102, 241, 0.3); transform: translateY(-2px); }
+        
+        /* Themes */
+        .theme-abyss { color: #f3f4f6; }
+        .theme-pastel { color: #1f2937; }
+    </style>
+</head>
+
+<body id="body" class="theme-abyss abyss-mesh-bg font-sans antialiased transition-colors duration-700 min-h-screen overflow-x-hidden relative">
+
+    <div id="cursor" class="cursor-trail bg-indigo-500 hidden md:block"></div>
+
+    <nav class="fixed w-full z-50 backdrop-blur-lg border-b border-white/10 px-6 py-4 transition-all duration-700">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tighter relative group cursor-pointer hover:scale-110 transition-transform">
+                Pushpanjali<span class="text-indigo-500 animate-pulse">.</span>
+            </h1>
+            
+            <div class="flex items-center gap-4">
+                <a href="#" class="hidden md:inline-block text-sm font-bold opacity-70 hover:opacity-100 hover:text-indigo-400 transition-all hover:tracking-widest">RESUME</a>
+                <button onclick="toggleTheme()" id="theme-btn" class="px-5 py-2.5 rounded-full text-sm font-medium bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:scale-105 transition-all shadow-lg flex items-center gap-3 active:scale-95">
+                    <i class="fas fa-moon animate-pulse"></i> <span>Abyss Mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-48 pb-20 px-6 relative">
+        <div class="max-w-6xl mx-auto relative z-10">
+            <p class="text-indigo-400 font-mono mb-6 tracking-wider uppercase animate-float">
+                App Developer & UI/UX Designer
+            </p>
+            
+            <h1 class="text-6xl md:text-8xl font-bold mb-8 leading-none">
+                <span class="block mb-2" data-aos="fade-up" data-aos-delay="200">Building the</span>
+                <span class="inline-block bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 animate-pulse">
+                    future pixel by pixel.
+                </span>
+            </h1>
+            
+            <p class="text-xl max-w-2xl leading-relaxed mb-10 opacity-70" data-aos="fade-up" data-aos-delay="400">
+                Specializing in mobile experiences and financial tech. Founder of <strong>AI Money Guardian</strong>.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-5 mb-10" data-aos="fade-up" data-aos-delay="600">
+                <a href="#projects" class="px-8 py-4 bg-indigo-600 rounded-xl font-bold hover:scale-110 transition-all shadow-lg shadow-indigo-500/30 text-center text-white flex items-center justify-center gap-2 group">
+                    View Projects <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#contact" id="btn-secondary" class="px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all text-center hover:scale-105 backdrop-blur-sm">
+                    Contact Me
+                </a>
+            </div>
+
+            <div class="flex gap-6 text-3xl opacity-60" data-aos="fade-up" data-aos-delay="800">
+                <a href="#" target="_blank" class="hover:text-indigo-400 hover:scale-125 transition-all hover:-translate-y-1"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank" class="hover:text-blue-400 hover:scale-125 transition-all hover:-translate-y-1"><i class="fab fa-linkedin"></i></a>
+                <a href="#" target="_blank" class="hover:text-pink-400 hover:scale-125 transition-all hover:-translate-y-1"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="w-full py-10 overflow-hidden border-y border-white/5 bg-white/5 relative z-20 backdrop-blur-sm">
+        <div class="relative flex overflow-x-hidden group">
+            <div class="py-2 animate-marquee whitespace-nowrap flex gap-16 px-16 text-2xl font-bold opacity-50 uppercase tracking-widest font-mono select-none" id="tech-stack">
+                <span class="hover:text-indigo-400 transition-colors cursor-default">React Native</span>
+                <span class="hover:text-purple-400 transition-colors cursor-default">Figma</span>
+                <span class="hover:text-green-400 transition-colors cursor-default">Python</span>
+                <span class="hover:text-yellow-400 transition-colors cursor-default">Node.js</span>
+                <span class="hover:text-cyan-400 transition-colors cursor-default">Tailwind</span>
+                <span class="hover:text-indigo-400 transition-colors cursor-default">React Native</span>
+                <span class="hover:text-purple-400 transition-colors cursor-default">Figma</span>
+                <span class="hover:text-green-400 transition-colors cursor-default">Python</span>
+                <span class="hover:text-yellow-400 transition-colors cursor-default">Node.js</span>
+                <span class="hover:text-cyan-400 transition-colors cursor-default">Tailwind</span>
+            </div>
+        </div>
+    </div>
+
+    <section id="projects" class="py-32 px-6 relative z-10" style="perspective: 1000px;">
+        <div class="max-w-6xl mx-auto">
+             <h2 class="text-3xl font-bold mb-16 flex items-center gap-4" data-aos="fade-right">
+                <span class="w-12 h-1.5 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full animate-pulse"></span> 
+                Featured Works
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <div class="tilt-card group relative rounded-3xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-md cursor-pointer" data-aos="fade-up">
+                    <div class="tilt-glare"></div> 
+                    <div class="h-60 bg-gradient-to-br from-indigo-900/80 to-purple-900/80 flex items-center justify-center relative overflow-hidden tilt-content">
+                        <div class="absolute inset-0 bg-indigo-500 mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                        <i class="fas fa-robot text-6xl text-indigo-200/80 group-hover:scale-125 group-hover:rotate-12 transition-all duration-500 shadow-2xl"></i>
+                    </div>
+                    <div class="p-8 tilt-content">
+                        <div class="flex justify-between items-start mb-4">
+                             <h3 class="text-2xl font-bold group-hover:text-indigo-400 transition-colors">AI Money Guardian</h3>
+                             <span class="px-3 py-1 text-xs font-bold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Startup</span>
+                        </div>
+                        <p class="opacity-80 mb-6 text-sm leading-relaxed">
+                            A financial management app for students. AI-driven "Guardian" provides personalized spending advice.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tilt-card group relative rounded-3xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-md cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="tilt-glare"></div>
+                    <div class="h-60 bg-gradient-to-br from-gray-900/80 to-black/80 flex items-center justify-center relative overflow-hidden tilt-content">
+                         <div class="absolute inset-0 bg-purple-500 mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity"></div>
+                        <i class="fas fa-layer-group text-6xl text-purple-200/80 group-hover:scale-125 group-hover:-rotate-12 transition-all duration-500 shadow-2xl"></i>
+                    </div>
+                    <div class="p-8 tilt-content">
+                        <div class="flex justify-between items-start mb-4">
+                             <h3 class="text-2xl font-bold group-hover:text-purple-400 transition-colors">Vectra Analytics</h3>
+                             <span class="px-3 py-1 text-xs font-bold rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">UI/UX</span>
+                        </div>
+                        <p class="opacity-80 mb-6 text-sm leading-relaxed">
+                            High-fidelity analytics dashboard designed for Abyss and Pastel themes.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 px-6 relative z-10" style="perspective: 1000px;">
+        <div class="max-w-4xl mx-auto" data-aos="fade-up">
+            <div class="tilt-card rounded-3xl border border-white/20 bg-white/5 backdrop-blur-md p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center overflow-hidden relative group">
+                <div class="tilt-glare"></div>
+                <div class="w-40 h-40 shrink-0 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 p-1 tilt-content relative z-20 shadow-2xl">
+                    <div class="w-full h-full rounded-full bg-black overflow-hidden">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Pushpanjali" alt="Avatar" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="text-center md:text-left tilt-content relative z-20">
+                    <h2 class="text-3xl font-bold mb-4">More Than Just Code.</h2>
+                    <p class="opacity-80 leading-relaxed mb-6">
+                        I am a developer driven by <strong>impact</strong>. Whether it's leading a team to build <em>AI Money Guardian</em> or researching sustainable energy models, I focus on solving real-world problems.
+                    </p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-3 text-sm font-mono font-bold opacity-60">
+                        <span>#StartupFounder</span><span>#UI/UX</span><span>#TeamLead</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 relative z-10" style="perspective: 1000px;">
+        <div class="max-w-3xl mx-auto" data-aos="zoom-in">
+            <div class="tilt-card rounded-3xl border border-white/20 bg-white/5 backdrop-blur-xl p-8 md:p-12 shadow-2xl relative overflow-hidden group">
+                <div class="tilt-glare"></div>
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl group-hover:bg-indigo-500/30 transition-all"></div>
+                
+                <div class="text-center mb-10 relative z-10 tilt-content">
+                    <div class="inline-block p-4 rounded-full bg-indigo-500/20 text-indigo-300 mb-4 text-3xl animate-float">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <h2 class="text-4xl font-bold mb-2">Get In Touch</h2>
+                    <p class="opacity-70">Have a project in mind? Send me a direct message.</p>
+                </div>
+
+                <form action="https://formspree.io/f/YOUR_UNIQUE_ID" method="POST" class="space-y-6 relative z-10 tilt-content">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none opacity-50"><i class="fas fa-user"></i></div>
+                        <input type="text" name="name" placeholder="Your Name" required class="glass-input w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none opacity-50"><i class="fas fa-envelope"></i></div>
+                        <input type="email" name="email" placeholder="Your Email Address" required class="glass-input w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div class="relative">
+                        <div class="absolute top-4 left-0 pl-4 pointer-events-none opacity-50"><i class="fas fa-comment-alt"></i></div>
+                        <textarea name="message" rows="4" placeholder="How can I help you?" required class="glass-input w-full pl-12 pr-4 py-4 rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-4 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-500 hover:scale-[1.02] transition-all shadow-lg shadow-indigo-500/20 text-white flex justify-center items-center gap-2 group-btn">
+                        <span>Send Message</span> <i class="fas fa-arrow-right transition-transform group-btn-hover:translate-x-1"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 border-t border-white/10 text-center opacity-40 text-sm relative z-10">
+        <p>&copy; 2026 Pushpanjali. All rights reserved.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 50 });
+
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 10}px)`;
+        });
+
+        // --- 3D TILT LOGIC ---
+        const cards = document.querySelectorAll('.tilt-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10;
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                
+                const glare = card.querySelector('.tilt-glare');
+                if(glare) {
+                    glare.style.opacity = '1';
+                    glare.style.transform = `translate(${x}px, ${y}px) translateZ(1px)`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0)`;
+                const glare = card.querySelector('.tilt-glare');
+                if(glare) glare.style.opacity = '0';
+            });
+        });
+
+        const body = document.getElementById('body');
+        const themeBtn = document.getElementById('theme-btn');
+        const btnSecondary = document.getElementById('btn-secondary');
+        let isAbyss = true;
+
+        function toggleTheme() {
+            isAbyss = !isAbyss;
+            const inputs = document.querySelectorAll('.glass-input');
+
+            if (isAbyss) {
+                body.className = "theme-abyss abyss-mesh-bg font-sans antialiased transition-colors duration-700 min-h-screen overflow-x-hidden relative";
+                themeBtn.innerHTML = '<i class="fas fa-moon animate-pulse"></i> <span>Abyss Mode</span>';
+                themeBtn.className = "px-5 py-2.5 rounded-full text-sm font-medium bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white shadow-lg flex items-center gap-3";
+                cursor.className = "cursor-trail bg-indigo-500 hidden md:block";
+
+                inputs.forEach(input => {
+                    input.classList.remove('text-gray-900', 'placeholder-gray-500');
+                    input.classList.add('text-white', 'placeholder-white/40');
+                });
+                
+                if(btnSecondary) btnSecondary.className = "px-8 py-4 rounded-xl font-bold border-2 border-white/30 text-white hover:bg-white/10 transition-all text-center hover:scale-105 backdrop-blur-sm";
+
+            } else {
+                body.className = "theme-pastel pastel-mesh-bg font-sans antialiased transition-colors duration-700 min-h-screen overflow-x-hidden relative";
+                themeBtn.innerHTML = '<i class="fas fa-sun text-yellow-500 animate-spin-slow"></i> <span>Pastel Mode</span>';
+                themeBtn.className = "px-5 py-2.5 rounded-full text-sm font-medium bg-white/60 backdrop-blur-md border border-gray-200 text-gray-800 shadow-md flex items-center gap-3";
+                cursor.className = "cursor-trail bg-pink-400 hidden md:block";
+
+                inputs.forEach(input => {
+                    input.classList.remove('text-white', 'placeholder-white/40');
+                    input.classList.add('text-gray-900', 'placeholder-gray-500');
+                });
+
+                if(btnSecondary) btnSecondary.className = "px-8 py-4 rounded-xl font-bold border-2 border-gray-800 text-gray-800 hover:bg-gray-200 transition-all text-center hover:scale-105 backdrop-blur-sm";
+            }
+        }
+    </script>
+</body>
+</html>
